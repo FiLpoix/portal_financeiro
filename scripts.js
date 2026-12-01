@@ -2,6 +2,11 @@
 const LIMITE_MESES = 60;
 const LIMITE_DEPOSITOS = 1200; // evita repetição infinita (100 anos)
 
+// Atalho para document.getElementById
+function getById(id) {
+  return document.getElementById(id);
+}
+
 // ---------- Funções de apoio ----------
 const moeda = function (valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -9,7 +14,7 @@ const moeda = function (valor) {
 
 // Mostra uma mensagem na própria página, substituindo a anterior.
 function mostrar(id, texto, classe) {
-  const el = document.getElementById(id);
+  const el = getById(id);
   el.innerText = texto;
   el.className = "resultado " + classe;
 }
@@ -22,7 +27,7 @@ function erro(id, mensagem) {
 // Lê e valida um campo numérico. Devolve o número ou null (já exibindo o erro).
 // opc: { zero: aceita 0, neg: aceita negativos, max: limite, inteiro: só inteiros }
 function lerNumero(id, rotulo, resId, opc) {
-  const texto = document.getElementById(id).value.trim().replace(",", ".");
+  const texto = getById(id).value.trim().replace(",", ".");
   if (texto === "") {
     return erro(resId, "Preencha o campo " + rotulo + ".");
   }
@@ -47,7 +52,7 @@ function lerNumero(id, rotulo, resId, opc) {
 
 // Lê um campo Sim/Não. Devolve true, false ou null (erro).
 function lerSimNao(id, rotulo, resId) {
-  const v = document.getElementById(id).value;
+  const v = getById(id).value;
   if (v === "") {
     return erro(resId, "Selecione uma opção em: " + rotulo + ".");
   }
@@ -119,7 +124,7 @@ function verificarEconomia() {
 function calcularRendimento() {
   const valor = lerNumero("valorInv", "valor investido", "res3", {});
   if (valor === null) { return; }
-  const modalidade = document.getElementById("modalidade").value;
+  const modalidade = getById("modalidade").value;
   let taxa;
   let nome;
   switch (modalidade) {
@@ -174,13 +179,13 @@ function simularMeta() {
 
 // ---------- Funcionalidades adicionais ----------
 function saudar() {
-  const nome = document.getElementById("nome").value.trim();
+  const nome = getById("nome").value.trim();
   if (nome === "") {
     mostrar("msgNome", "Informe seu nome para receber a saudação.", "ruim");
   } else if (!isNaN(Number(nome))) {
     mostrar("msgNome", "O nome não pode conter apenas números.", "ruim");
   } else {
-    document.getElementById("saudacao").innerText = "Olá, " + nome + "! Bem-vindo(a) ao Finanças em Dia.";
+    getById("saudacao").innerText = "Olá, " + nome + "! Bem-vindo(a) ao Finanças em Dia.";
     mostrar("msgNome", "Saudação atualizada.", "bom");
   }
 }
@@ -188,18 +193,18 @@ function saudar() {
 function alternarTema() {
   document.body.classList.toggle("escuro");
   const escuro = document.body.classList.contains("escuro");
-  document.getElementById("btnTema").innerText = escuro ? "Tema claro" : "Tema escuro";
+  getById("btnTema").innerText = escuro ? "Tema claro" : "Tema escuro";
 }
 
 function alternarTabela() {
-  const caixa = document.getElementById("tabelaBox");
+  const caixa = getById("tabelaBox");
   caixa.classList.toggle("oculto");
   const oculta = caixa.classList.contains("oculto");
-  document.getElementById("btnSecao").innerText = oculta ? "Mostrar tabela" : "Ocultar tabela";
+  getById("btnSecao").innerText = oculta ? "Mostrar tabela" : "Ocultar tabela";
 }
 
 function limparSimulador(n) {
-  document.getElementById("sim" + n).reset();
+  getById("sim" + n).reset();
   mostrar("res" + n, "", "");
 }
 
@@ -211,7 +216,7 @@ function limparTudo() {
 
 // ---------- Eventos ----------
 function ligar(id, funcao) {
-  document.getElementById(id).addEventListener("click", funcao);
+  getById(id).addEventListener("click", funcao);
 }
 
 ligar("btnNome", saudar);

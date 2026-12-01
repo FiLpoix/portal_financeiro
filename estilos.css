@@ -91,6 +91,8 @@ main section { margin-bottom: 2rem; }
 aside form { margin-bottom: var(--esp); }
 
 /* Tabela */
+.titulo-secao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.titulo-secao h2 { margin: 0; }
 #tabelaBox { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; background: var(--cartao); box-shadow: var(--sombra); }
 caption { text-align: left; padding-bottom: 0.4rem; color: var(--suave); font-size: 0.9rem; }

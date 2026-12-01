@@ -1,6 +1,6 @@
 # Finanças em Dia — Portal de educação financeira
 
-**Aluno:** Filipi (complete com nome completo e turma)
+**Aluno:** Luiz Filipi (complete com nome completo e turma)
 **Disciplina:** Programação para a Web Front-End — IFPI
 
 ## Descrição
@@ -28,20 +28,4 @@ Aplicação web responsiva e interativa sobre educação financeira, feita com H
 
 ## Publicação
 
-https://filpoix.github.io/portal-financeiro/ (ajuste para o nome real do seu repositório)
-
-## Uso de inteligência artificial
-
-**Ferramenta utilizada:** Claude (Anthropic).
-
-**Situações em que a IA ajudou:**
-1. Sugeriu a estrutura semântica do HTML e a organização do leiaute (cabeçalho, menu, conteúdo principal, área lateral e rodapé).
-2. Escreveu a função de validação `lerNumero`, que concentra as checagens de campo vazio, texto, negativo, zero, limite e número inteiro.
-3. Ajudou na responsividade com o ponto de quebra de 768px e nas variáveis CSS do tema claro e escuro.
-
-**Situação em que foi necessário corrigir ou adaptar uma sugestão da IA:**
-> Preencha com um caso real seu. Exemplo: um comportamento que você testou e ajustou, como a mensagem de erro de um campo, uma cor com pouco contraste ou um cálculo que você conferiu à mão.
-
-## Principais conhecimentos adquiridos
-
-> Escreva com suas palavras. Sugestões: manipulação do DOM com `getElementById`, `value` e `innerText`; validação de dados; `switch`, `for` e `while` aplicados a problemas reais; Flexbox e `@media`; publicação no GitHub Pages.
+https://github.com/FiLpoix/portal_financeiro (ajuste para o nome real do seu repositório)

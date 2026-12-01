@@ -15,14 +15,13 @@
     <a href="#artigos">Artigos</a>
     <a href="#investimentos">Investimentos</a>
     <a href="#simuladores">Simuladores</a>
-    <a href="#personalizar">Personalizar</a>
+    <a href="#sobre">Sobre</a>
   </nav>
   <div class="ferramentas" id="personalizar">
     <label for="nome">Seu nome</label>
     <input type="text" id="nome" maxlength="40" placeholder="Ex.: Maria">
     <button type="button" id="btnNome">Saudar</button>
     <button type="button" id="btnTema">Tema escuro</button>
-    <button type="button" id="btnSecao">Ocultar tabela</button>
     <button type="button" id="btnLimparTudo">Limpar simuladores</button>
     <p id="msgNome" class="resultado" aria-live="polite"></p>
   </div>
@@ -57,7 +56,10 @@
     </section>
 
     <section id="investimentos">
-      <h2>Modalidades de investimento</h2>
+      <div class="titulo-secao">
+        <h2>Modalidades de investimento</h2>
+        <button type="button" id="btnSecao" class="sec">Ocultar tabela</button>
+      </div>
       <div id="tabelaBox">
         <table>
           <caption>Valores fictícios, apenas para estudo.</caption>
@@ -151,7 +153,7 @@
   </aside>
 </div>
 
-<footer class="rodape">
+<footer class="rodape" id="sobre">
   <p>Finanças em Dia — Projeto final de Programação para a Web Front-End (IFPI).</p>
   <p>Aluno: Filipi. Desenvolvido com HTML, CSS e JavaScript puros.</p>
 </footer>
